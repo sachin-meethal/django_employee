@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ object.title}}</title>
+</head>
+<body>
+    <h1>{{ object.title }}</h1>
+    <h2>{{ object.auther }}</h2>
+    <h2>{{ object.price }}</h2>
+    <h2>{{ object.published_date }}</h2>
+    <a href="{% url 'book-update' object.pk %}">edit</a>
+    <a href="{% url 'book-delete' object.pk %}">delete</a>
+
+    <a href="{% url 'book-list' %}">home</a>
+
+</body>
+</html>

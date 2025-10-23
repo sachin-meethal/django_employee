@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>employee List</title>
+</head>
+
+<body>
+    <h2>employee List</h2>
+    <a href="{% url 'employee_create' %}">add new employee</a><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>photo</th>
+                <th>deprtmnt</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for s in employee %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td> {{ s.name }}</td>
+                <td>
+                    {% if s.photo %}
+                    <img src="{{ s.photo.url }}" width="50">
+                    {% else %}
+                    No photo
+                    {% endif %}
+                </td>
+                <td>{{ s.dept }}</td>
+                <td>
+                    <a href=" {% url 'employee_update' s.id %}">Edit</a>
+                    <a href=" {% url 'employee_delete' s.id %}">Delete</a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+</body>
+
+</html>

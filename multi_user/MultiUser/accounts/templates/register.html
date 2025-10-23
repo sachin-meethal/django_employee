@@ -1,0 +1,7 @@
+<h2>register</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">register</button>
+</form>
+already have an account?<a href="{% url 'login' %}">login here</a>

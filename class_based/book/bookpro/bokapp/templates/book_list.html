@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>booklist</title>
+</head>
+<body>
+    <h2>books</h2>
+    <a href="{% url 'book-create'  %}">add book</a>
+    <ul>
+        {% for book in books %}
+        <li>
+            <a href="{% url 'book-detail' book.pk %}">{{ book.title }}</a>
+            {{ book.auther}}
+            {{ book.price }}
+            {{ book.published_date }}
+        </li>
+        {% empty %}
+        <li>no books available</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

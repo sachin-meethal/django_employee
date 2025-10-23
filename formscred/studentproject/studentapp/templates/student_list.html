@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+</head>
+
+<body>
+    <h2>Student List</h2>
+    <a href="{% url 'student_create' %}">add new student</a><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>course</th>
+                <th>DOB</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+                {% for s in student %}
+             
+                  <td>{{ s.id }}</td> <td> {{ s.name }}</td> <td>{{ s.course }} </td>, <td>{{ s.dob }}</td>
+                   <td>
+                    <a href=" {% url 'student_update' s.id %}">Edit</a>
+                    <a href=" {% url 'student_delete' s.id %}">Delete</a>
+                    </td>
+
+            
+                {% endfor %}
+            
+        </tbody>
+    </table>
+</body>
+
+</html>
